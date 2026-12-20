@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.7.0 — Missões do QUEDAÇO
+
+- A missão de cada cena usa o registro do QUEDAÇO 0.23 ou mais novo. O Forien's Quest Log deixou de ser usado.
+
 ## 0.6.0 — Motor de salas, expectativas e conteúdo por área
 
 - Reconhecimento local de contornos fechados nas Walls, com divisões por portas e interseções; candidatos aguardam confirmação. Não interpreta objetos desenhados apenas na imagem.
