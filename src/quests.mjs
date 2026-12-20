@@ -1,9 +1,10 @@
 import { DEFAULT_COVER } from "./data.mjs";
 import { escapeHtml } from "./preparation.mjs";
-const MODULE = "forien-quest-log";
+// As missões moram no módulo principal QUEDAÇO (aba Missões).
+const MODULE = "quedaco";
 export function questAPI(game) {
   const module = game.modules.get(MODULE);
-  const api = module?.active ? module.public?.QuestAPI : null;
+  const api = module?.active ? module.api?.quests : null;
   return typeof api?.DB?.getAllQuests === "function" ? api : null;
 }
 export function questsForGM(game) {
@@ -34,7 +35,7 @@ export async function createSceneTask(game, scene) {
   )
     throw Error("Esta cena já possui um objetivo vinculado.");
   if (typeof quest.addTask !== "function" || typeof quest.save !== "function")
-    throw Error("Esta versão do Forien não permite atualizar tarefas por API.");
+    throw Error("Esta versão do QUEDAÇO não permite atualizar objetivos.");
   quest.addTask({
     name,
     completed: scene.status === "completed",
@@ -43,7 +44,7 @@ export async function createSceneTask(game, scene) {
   });
   const task = quest.tasks.at(-1);
   if (!task?.uuidv4)
-    throw Error("O Forien não retornou o identificador da tarefa.");
+    throw Error("O QUEDAÇO não retornou o identificador do objetivo.");
   await quest.save();
   return task.uuidv4;
 }
@@ -54,7 +55,7 @@ export async function syncSceneTask(game, scene, campaign = null) {
   const quest = linkedQuest(game, scene);
   if (!quest)
     throw Error(
-      "A missão vinculada está indisponível; tente sincronizar novamente quando o Forien estiver ativo.",
+      "A missão vinculada está indisponível; confira se o QUEDAÇO 0.23 ou mais novo está ativo.",
     );
   const task = quest.tasks.find((task) => task.uuidv4 === scene.quest.taskId);
   if (!task) throw Error("O objetivo vinculado não existe mais na missão.");
@@ -102,7 +103,7 @@ export function bindQuestRefresh(game, callback, hooks = Hooks) {
       }
   };
   bind();
-  hooks.on("ForienQuestLog.Lifecycle.ready", () => {
+  hooks.on("quedaco:register", () => {
     bind();
     callback();
   });

@@ -60,10 +60,10 @@ test("missão sincroniza somente tarefas vinculadas sem copiar segredos ou apaga
     user: { isGM: true },
     modules: new Map([
       [
-        "forien-quest-log",
+        "quedaco",
         {
           active: true,
-          public: { QuestAPI: { DB: { getAllQuests: () => [quest] } } },
+          api: { quests: { DB: { getAllQuests: () => [quest] } } },
         },
       ],
     ]),
@@ -104,10 +104,10 @@ test("um objetivo compartilhado só conclui depois de todas as cenas vinculadas"
     user: { isGM: true },
     modules: new Map([
       [
-        "forien-quest-log",
+        "quedaco",
         {
           active: true,
-          public: { QuestAPI: { DB: { getAllQuests: () => [quest] } } },
+          api: { quests: { DB: { getAllQuests: () => [quest] } } },
         },
       ],
     ]),

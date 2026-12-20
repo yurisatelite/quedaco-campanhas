@@ -1,6 +1,6 @@
 # QUEDAÇO - Campanhas
 
-Administrador independente de campanhas para Foundry VTT 13 e Skyfall RPG, com integração opcional ao Cadastro QUEDAÇO, Forien's Quest Log e FXMaster.
+Administrador independente de campanhas para Foundry VTT 13 e Skyfall RPG, com integração opcional ao QUEDAÇO (Cadastro e Missões) e FXMaster.
 
 ## Instalação
 
@@ -98,11 +98,11 @@ Arraste miniaturas da bandeja ou do roteiro ao mapa. Atores de compêndios podem
 
 ### Missões dos jogadores
 
-A integração usa a API pública do **Forien's Quest Log**, utilizada pelo Cadastro. As missões aparecem com imagem. Atribuir uma missão ou objetivo é um vínculo privado: não publica o roteiro nem as anotações da Mestra.
+A integração usa a aba **Missões** do QUEDAÇO (0.23 ou mais novo). As missões aparecem com imagem. Atribuir uma missão ou objetivo é um vínculo privado: não publica o roteiro nem as anotações da Mestra.
 
 **Concluir cena e atualizar missão** sincroniza o objetivo escolhido. Um objetivo compartilhado entre cenas só conclui quando todas terminam. As anotações dos jogadores são preservadas. Criação de objetivo e publicação de informação usam somente os campos públicos preenchidos explicitamente. As permissões de visibilidade continuam sob controle do Forien.
 
-O projeto separado QUEDAÇO - Missões ainda não oferece uma API implementada no estado inspecionado. Não há integração direta com uma API inexistente. Sem Forien, a preparação de campanhas continua disponível.
+Sem o QUEDAÇO ativo, a preparação de campanhas continua disponível.
 
 ## Privacidade e validação
 

@@ -220,11 +220,11 @@
         modules: new Map([
           ["fxmaster", { active: true }],
           [
-            "forien-quest-log",
+            "quedaco",
             {
               active: true,
-              public: {
-                QuestAPI: {
+              api: {
+                quests: {
                   DB: { getAllQuests: () => [quest] },
                   open: () => {
                     window.openedQuest = true;
