@@ -1522,3 +1522,39 @@
 .qc-app .qc-board-grid > .qc-empty {
   grid-column: 1 / -1;
 }
+
+.qc-app .qc-campaign-quest-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+}
+.qc-app .qc-campaign-quest-list article {
+  display: grid;
+  gap: 8px;
+  align-content: space-between;
+}
+.qc-app .qc-shell .qc-campaign-quest-open {
+  display: flex;
+  gap: 8px;
+  height: auto;
+  min-width: 0;
+  padding: 8px;
+  text-align: left;
+  white-space: normal;
+}
+.qc-app .qc-campaign-quest-open img {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+}
+.qc-app .qc-campaign-quest-open span {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.qc-app .qc-campaign-quest-open progress {
+  width: 100%;
+  height: 8px;
+}

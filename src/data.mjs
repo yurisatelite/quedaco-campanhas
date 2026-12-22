@@ -468,6 +468,14 @@ export function normalizeCampaign(value) {
       label: text(source.date?.label),
     },
     mapFolderId: text(source.mapFolderId),
+    // Só o vínculo (id) com missões do QUEDAÇO; nome e progresso são lidos de lá.
+    questIds: [
+      ...new Set(
+        (Array.isArray(source.questIds) ? source.questIds : [])
+          .map((id) => text(id))
+          .filter(Boolean),
+      ),
+    ],
     currentSceneId: text(source.currentSceneId, scenes[0]?.id || ""),
     original: {
       id: text(original.id, `${source.id || "campaign"}:original`),

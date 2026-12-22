@@ -1,5 +1,9 @@
 # Histórico
 
+## 0.8.0 — Missões dentro da campanha
+
+- Cada campanha ganhou a seção "Missões da campanha": adicionar, abrir e tirar missões do QUEDAÇO. Só o mestre vê, e a missão em si não muda.
+
 ## 0.7.0 — Missões do QUEDAÇO
 
 - A missão de cada cena usa o registro do QUEDAÇO 0.23 ou mais novo. O Forien's Quest Log deixou de ser usado.

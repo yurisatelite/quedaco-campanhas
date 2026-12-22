@@ -102,6 +102,8 @@ A integração usa a aba **Missões** do QUEDAÇO (0.23 ou mais novo). As missõ
 
 **Concluir cena e atualizar missão** sincroniza o objetivo escolhido. Um objetivo compartilhado entre cenas só conclui quando todas terminam. As anotações dos jogadores são preservadas. Criação de objetivo e publicação de informação usam somente os campos públicos preenchidos explicitamente. As permissões de visibilidade continuam sob controle do Forien.
 
+**Missões da campanha**, na visão da campanha (sem cena escolhida), lista nome, estado e progresso; clicar abre a missão no QUEDAÇO. Adicione ou tire missões ali. As já vinculadas a uma cena aparecem automaticamente e só saem quando o vínculo da cena é desfeito. A lista é privada da Mestra e não altera a missão.
+
 Sem o QUEDAÇO ativo, a preparação de campanhas continua disponível.
 
 ## Privacidade e validação

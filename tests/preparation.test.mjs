@@ -7,6 +7,8 @@ import {
   syncSceneTask,
   publishSceneUpdate,
   questsForGM,
+  campaignQuests,
+  renderCampaignQuests,
 } from "../src/quests.mjs";
 import { placePreparedLoot } from "../src/loot-canvas.mjs";
 
@@ -177,4 +179,39 @@ test("arrastar loot cria marcador oculto sem colocar segredos nas flags do mapa"
   assert.ok(!JSON.stringify(tile).includes("SEGREDO"));
   game.user.isGM = false;
   await assert.rejects(() => placePreparedLoot(game, canvas, data), /Mestra/);
+});
+
+test("missões pertencem à campanha, sem alterar a missão nem aparecer a jogadores", () => {
+  const quest = {
+    id: "q1",
+    name: "Resgate <urgente>",
+    status: "active",
+    tasks: [{ completed: true }, { completed: false }],
+  };
+  const game = {
+    user: { isGM: true },
+    modules: new Map([
+      ["quedaco", { active: true, api: { quests: { DB: { getAllQuests: () => [quest, { id: "q3", name: "Livre", tasks: [] }] } } } }],
+    ]),
+  };
+  const campaign = normalizeCampaign({
+    title: "A",
+    questIds: ["q1", "q1", "sumida", ""],
+    scenes: [{ id: "s1", quest: { questId: "q2" } }],
+  });
+  assert.deepEqual(campaign.questIds, ["q1", "sumida"]);
+  assert.deepEqual(
+    campaignQuests(game, campaign).map((row) => [row.id, Boolean(row.quest), row.scenes]),
+    [["q1", true, []], ["sumida", false, []], ["q2", false, ["01"]]],
+  );
+  const before = JSON.stringify(quest),
+    html = renderCampaignQuests(game, campaign);
+  assert.ok(html.includes("Ativa · 1 de 2 objetivos"));
+  assert.ok(html.includes("Resgate &lt;urgente&gt;"));
+  assert.ok(html.includes('<option value="q3">'));
+  assert.ok(!html.includes('<option value="q1">'));
+  assert.equal(JSON.stringify(quest), before);
+  game.user.isGM = false;
+  assert.equal(renderCampaignQuests(game, campaign), "");
+  assert.deepEqual(campaignQuests(game, campaign), []);
 });

@@ -982,6 +982,14 @@ export class CampaignsApp extends foundry.applications.api.ApplicationV2 {
           scene.quest.taskId = "";
         }
       });
+    if (action === "open-campaign-quest")
+      return questAPI(game)?.open({ questId: button.dataset.quest });
+    if (action === "remove-campaign-quest")
+      return this.mutate((campaign) => {
+        campaign.questIds = campaign.questIds.filter(
+          (id) => id !== button.dataset.quest,
+        );
+      });
     if (action === "toggle-quest-sync")
       return this.mutate((campaign) => {
         const scene = campaign.scenes.find(
@@ -1533,6 +1541,13 @@ export class CampaignsApp extends foundry.applications.api.ApplicationV2 {
       this.pointType = target.value;
       return;
     }
+    if (action === "add-campaign-quest")
+      return (
+        target.value &&
+        this.mutate((campaign) => {
+          campaign.questIds = [...new Set([...campaign.questIds, target.value])];
+        })
+      );
     if (action === "bind-resource-profile")
       return this.bindResourceProfile(target.dataset.profile, target.value);
     if (action === "scene-presentation") return this.mutate(() => {});

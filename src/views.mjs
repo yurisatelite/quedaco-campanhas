@@ -5,7 +5,7 @@ import { areaCentroid } from "./room-learning.mjs";
 import { DEFAULT_COVER, SCENE_TYPES } from "./data.mjs";
 import { escapeHtml as esc, renderLoot } from "./preparation.mjs";
 import { mapImage, folderPath } from "./map-library.mjs";
-import { renderQuestPanel } from "./quests.mjs";
+import { renderQuestPanel, renderCampaignQuests } from "./quests.mjs";
 import { fxMasterStatus, presetNames } from "./fxmaster.mjs";
 
 const button = (action, label, attributes = "") =>
@@ -172,7 +172,7 @@ function overviewCard(imgSrc, title, subtitle, note, uuid = "") {
 }
 
 /** Painel direito sem cena escolhida: a campanha inteira, com quem e o que participa. */
-function campaignOverview(app, campaign, maps) {
+function campaignOverview(app, game, campaign, maps) {
   const scenesWith = (test) =>
     campaign.scenes
       .filter(test)
@@ -205,7 +205,7 @@ function campaignOverview(app, campaign, maps) {
   ];
   const block = (title, content, empty) =>
     `<section class="qc-overview-block"><h3>${title}</h3><div class="qc-overview-grid">${content || `<p class="qc-empty">${empty}</p>`}</div></section>`;
-  return `<header class="qc-scene-header"><div><small>CAMPANHA · VISÃO DA MESTRA</small><h2>${esc(campaign.title)}</h2>${dateLabel(campaign) ? `<span class="qc-overview-date">${esc(dateLabel(campaign))}</span>` : ""}</div></header>${campaign.description ? `<p class="qc-overview-description">${esc(campaign.description)}</p>` : ""}<section class="qc-scene-summary"><header><small>NESTA CAMPANHA</small><strong>Clique numa cena para abrir o uso da Mestra</strong></header><span class="qc-summary-chips">${chips.map(([label, count]) => `<span>${label} <b>${count}</b></span>`).join("")}</span></section>${block(
+  return `<header class="qc-scene-header"><div><small>CAMPANHA · VISÃO DA MESTRA</small><h2>${esc(campaign.title)}</h2>${dateLabel(campaign) ? `<span class="qc-overview-date">${esc(dateLabel(campaign))}</span>` : ""}</div></header>${campaign.description ? `<p class="qc-overview-description">${esc(campaign.description)}</p>` : ""}<section class="qc-scene-summary"><header><small>NESTA CAMPANHA</small><strong>Clique numa cena para abrir o uso da Mestra</strong></header><span class="qc-summary-chips">${chips.map(([label, count]) => `<span>${label} <b>${count}</b></span>`).join("")}</span></section>${renderCampaignQuests(game, campaign)}${block(
     "NPCs",
     campaign.npcProfiles
       .map((npc) =>
@@ -416,7 +416,7 @@ function detailPanel(app, game, campaign, scene, maps, tab) {
   if (!scene)
     return tab === "mapa" && app.reviewMapId
       ? `<header class="qc-scene-header"><div><small>MAPA · SALAS</small><h2>${esc(maps.get(app.reviewMapId)?.name || "Mapa")}</h2></div><div class="qc-actions">${button("close-scene", "← Visão da campanha")}</div></header>${renderMapReview(app, maps)}`
-      : campaignOverview(app, campaign, maps);
+      : campaignOverview(app, game, campaign, maps);
   const tabs = [
       ["roteiro", "Narração e notas"],
       ["mapa", "Planejar mapa"],
